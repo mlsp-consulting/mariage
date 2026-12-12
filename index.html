@@ -89,7 +89,7 @@ footer{text-align:center;font-size:12px;opacity:.7;margin-top:28px}
         <p class="hint">Afin que les parents aient l’esprit libre, les enfants ne sont pas invités.</p>
       </div>
 
-      <div class="field">
+      <div class="field hidden" id="accompField">
         <label class="t" for="accomp">Prénom et Nom de votre accompagnant·e</label>
         <input type="text" id="accomp" name="accomp">
       </div>
@@ -137,6 +137,7 @@ if (!ENDPOINT) document.getElementById('demo').classList.remove('hidden');
 
 form.addEventListener('change', e => {
   if (e.target.name === 'presence') details.classList.toggle('hidden', e.target.value !== 'oui');
+  if (e.target.name === 'nb') document.getElementById('accompField').classList.toggle('hidden', e.target.value !== '2');
 });
 
 form.addEventListener('submit', async e => {
