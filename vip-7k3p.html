@@ -85,11 +85,11 @@ footer{text-align:center;font-size:12px;opacity:.7;margin-top:28px}
     <div id="details" class="hidden">
       <div class="field">
         <label class="t" for="nb">Nombre de personnes (vous compris)</label>
-        <input type="number" id="nb" name="nb" min="1" max="6" value="1" inputmode="numeric">
+        <div class="choices"><label class="pill"><input type="radio" name="nb" value="1" checked><span>1</span></label><label class="pill"><input type="radio" name="nb" value="2"><span>2</span></label></div>
         <p class="hint">Afin que les parents aient l’esprit libre, les enfants ne sont pas invités.</p>
       </div>
 
-      <div class="field">
+      <div class="field hidden" id="accompField">
         <label class="t" for="accomp">Prénom et Nom de votre accompagnant·e</label>
         <input type="text" id="accomp" name="accomp">
       </div>
@@ -138,6 +138,7 @@ if (!ENDPOINT) document.getElementById('demo').classList.remove('hidden');
 
 form.addEventListener('change', e => {
   if (e.target.name === 'presence') details.classList.toggle('hidden', e.target.value !== 'oui');
+  if (e.target.name === 'nb') document.getElementById('accompField').classList.toggle('hidden', e.target.value !== '2');
 });
 
 form.addEventListener('submit', async e => {
